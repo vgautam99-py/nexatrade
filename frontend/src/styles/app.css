@@ -231,22 +231,10 @@ img { max-width: 100%; display: block; }
 .faq-a { color: var(--nt-slate); padding: 0 4px 18px; margin: 0; }
 .faq-more { display: inline-block; margin-top: 16px; font-weight: 600; text-decoration: none; }
 
-/* Contact page */
-.contact-page h1 { margin-bottom: 8px; }
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
-.contact-card {
-  border: 1px solid var(--nt-border); border-radius: var(--nt-radius-card); padding: 32px;
-  display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
-}
-.contact-whatsapp { border-top: 2px solid #25d366; }
-.contact-telegram { border-top: 2px solid var(--nt-telegram-blue); }
-.contact-icon {
-  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: var(--nt-white);
-}
-.contact-whatsapp .contact-icon { background: #25d366; }
-.contact-telegram .contact-icon { background: var(--nt-telegram-blue); }
-.contact-note { font-size: 13px; color: var(--nt-slate); margin-top: 8px; }
-.contact-email { margin-top: 28px; }
+/* Old Contact-page styles removed (that page was deleted): its
+   .contact-card rule (display:flex + align-items:flex-start) and its
+   .contact-grid rule were overriding the Get in Touch section, shrinking
+   the form fields and changing the section grid. */
 
 /* Footer */
 .site-footer { background: var(--nt-navy); color: var(--nt-white); padding: 56px 0 0; }
@@ -360,6 +348,11 @@ img { max-width: 100%; display: block; }
     border-bottom: 1px solid var(--nt-border); box-shadow: 0 16px 32px rgba(13, 34, 59, 0.12);
   }
   .main-nav.open { display: flex; }
+  /* Mobile menu opens on a white panel, so its links must be dark even
+     at the top of the page, where the desktop header uses white links
+     over the hero photo (white-on-white made them invisible). */
+  .main-nav.open .nav-link { color: var(--nt-navy); }
+  .main-nav.open .nav-link:hover { color: var(--nt-emerald); }
   .nav-dropdown { width: 100%; }
   .dropdown-menu { position: static; display: block; box-shadow: none; border: 0; padding: 0 0 0 16px; }
   .main-nav .nav-ctas { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
