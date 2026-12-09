@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { IconClose } from './Icons'
 import { useToast } from './Toast'
-import { FORMSUBMIT_URL } from './TestimonialForm'
+import { sendForm } from '../utils/formSubmit'
 import { useFormValidation, validateContactValues } from '../utils/formValidation'
 import { markContactSubmitted } from '../utils/contactSubmitted'
 
@@ -68,22 +68,20 @@ export default function PopupForm({ open, onClose }) {
     }
     setSending(true)
     try {
-      const res = await fetch(FORMSUBMIT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          phone: phone.trim() || '—',
-          email: email.trim(),
-          profession: profession.trim() || '—',
-          message: message.trim(),
-          _replyto: email.trim(),
-          _subject: 'New NexaTrade contact message',
-          _template: 'table',
-          _captcha: 'false',
-        }),
+      // Fire-and-forget via sendBeacon — no waiting on FormSubmit's slow
+      // response. Falls back to a 20s-timeout fetch if the beacon fails.
+      const sent = await sendForm({
+        name: name.trim(),
+        phone: phone.trim() || '—',
+        email: email.trim(),
+        profession: profession.trim() || '—',
+        message: message.trim(),
+        _replyto: email.trim(),
+        _subject: 'New NexaTrade contact message',
+        _template: 'table',
+        _captcha: 'false',
       })
-      if (!res.ok) throw new Error(`FormSubmit ${res.status}`)
+      if (!sent) throw new Error('FormSubmit send failed')
       // Sent — the auto-popup must never appear again, in any session.
       markContactSubmitted()
       showToast('Message sent')

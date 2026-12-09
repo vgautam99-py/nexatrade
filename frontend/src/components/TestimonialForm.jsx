@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { IconClose } from './Icons'
 import { useToast } from './Toast'
 import { useFormValidation, validateTestimonialValues } from '../utils/formValidation'
+import { sendForm } from '../utils/formSubmit'
 
 export const STORAGE_KEY = 'nexatrade-testimonials'
 
@@ -15,23 +16,22 @@ export const STORAGE_KEY = 'nexatrade-testimonials'
 // messages, red border on the invalid field, first invalid field focused
 // on submit, live re-check while fixing an error. The star picker
 // defaults to 5 stars, so the "pick a rating" rule is only a safety net.
-export const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/vikas1726gh@gmail.com'
+// Re-exported so existing imports from this file keep working; the URL
+// itself lives in utils/formSubmit (shared by all three forms).
+export { FORMSUBMIT_URL } from '../utils/formSubmit'
 
 export function emailTestimonial(testimonial) {
-  // Fire-and-forget: the on-site post does not wait for this.
-  return fetch(FORMSUBMIT_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({
-      name: testimonial.name,
-      profession: testimonial.profession || '—',
-      place: testimonial.place || '—',
-      stars: `${testimonial.rating} / 5`,
-      message: testimonial.text,
-      _subject: 'New NexaTrade testimonial',
-      _template: 'table',
-      _captcha: 'false',
-    }),
+  // Fire-and-forget: the on-site post does not wait for this, and the
+  // email leg no longer waits on FormSubmit's slow response either.
+  return sendForm({
+    name: testimonial.name,
+    profession: testimonial.profession || '—',
+    place: testimonial.place || '—',
+    stars: `${testimonial.rating} / 5`,
+    message: testimonial.text,
+    _subject: 'New NexaTrade testimonial',
+    _template: 'table',
+    _captcha: 'false',
   }).catch(() => null)
 }
 export function loadSubmitted() {
