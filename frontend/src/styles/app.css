@@ -538,14 +538,16 @@ img { max-width: 100%; display: block; }
 .banner-photo .btn-whatsapp { background: var(--nt-white); color: var(--nt-navy); }
 .banner-photo .btn-telegram:not(.btn-disabled) { background: var(--nt-telegram-blue); }
 
-/* Testimonials — right-to-left marquee, pauses on hover */
+/* Testimonials — right-to-left marquee, keeps moving.
+   (No pause on hover: scrolling the section under a resting mouse, or a
+   touch-scroll on mobile, used to trigger :hover and freeze the track the
+   moment it entered the viewport, so it looked stopped. It now runs always.) */
 .testimonials-section { overflow: hidden; }
 .testimonial-marquee { overflow: hidden; margin: 28px -24px 0; padding: 4px 24px 12px; }
 .testimonial-track {
   display: flex; gap: 20px; width: max-content;
   animation: testimonialScroll 36s linear infinite;
 }
-.testimonial-marquee:hover .testimonial-track { animation-play-state: paused; }
 @keyframes testimonialScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .testimonial-marquee-card { width: 360px; flex: none; margin: 0; box-shadow: 0 8px 24px rgba(13, 34, 59, 0.08); }
 .testimonial-marquee-card:hover { border-color: var(--nt-emerald); }

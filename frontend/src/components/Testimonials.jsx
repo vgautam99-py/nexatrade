@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import samples from '../content/testimonials.json'
 import TestimonialForm, { loadSubmitted } from './TestimonialForm'
 
-// Testimonials as a right-to-left auto-moving marquee (pauses on hover).
+// Testimonials as a right-to-left auto-moving marquee (keeps moving —
+// no pause on hover, so it never freezes when it scrolls into view).
 // Card design follows the reference template: white card, circular avatar
 // top-left, bold name, grey profession + place line, divider, quote, and
 // STARS at the bottom (where the reference had "Watch on YouTube").
