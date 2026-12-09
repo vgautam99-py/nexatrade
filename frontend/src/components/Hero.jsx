@@ -8,9 +8,8 @@ const HERO_BG =
 
 // Full-screen hero: candlestick-chart photo under a dark navy gradient
 // overlay so white text stays readable. Entrance animation is CSS only
-// (staggered .hero-anim delays, one element after another).
-// The stats row uses only verifiable facts: 5 services, 4 steps, direct
-// chat — no invented community size, no returns, no market numbers.
+// (staggered .hero-anim delays, one element after another). The hero copy
+// is vertically centred (flex align-items: center) — no stats row.
 // No "Market Updates" badge and no market strip anywhere on the page.
 // "Talk to Expert" opens the contact-form modal (no /contact page).
 export default function Hero({ onContact }) {
@@ -48,21 +47,7 @@ export default function Hero({ onContact }) {
               Talk to Expert <IconArrow />
             </button>
           </div>
-          <dl className="hero-stats hero-anim" style={{ animationDelay: '0.4s' }}>
-            <div className="hero-stat">
-              <dt>Services</dt>
-              <dd>5</dd>
-            </div>
-            <div className="hero-stat">
-              <dt>Simple steps</dt>
-              <dd>4</dd>
-            </div>
-            <div className="hero-stat">
-              <dt>Chat with the expert</dt>
-              <dd>Direct</dd>
-            </div>
-          </dl>
-          <p className="hero-trust hero-trust-light hero-anim" style={{ animationDelay: '0.45s' }}>
+          <p className="hero-trust hero-trust-light hero-anim" style={{ animationDelay: '0.4s' }}>
             Education-first · No guaranteed returns · Talk before you decide
           </p>
         </div>

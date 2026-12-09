@@ -3,5 +3,6 @@
   { "id": "swing", "title": "Swing Trading", "line": "Capture medium-term opportunities.", "detail": "Medium-term trading concepts and opportunity framing, explained in plain words." },
   { "id": "technical", "title": "Technical Analysis", "line": "Learn charts, indicators & patterns.", "detail": "Charts, indicators and patterns — education, not calls. Learn how to read a chart before you act on one." },
   { "id": "education", "title": "Trading Education", "line": "Build skills with expert guidance.", "detail": "Market fundamentals, trading concepts and risk awareness — for complete beginners as well as active learners." },
-  { "id": "community", "title": "Trading Community", "line": "Join our growing community.", "detail": "Community access, announcements, learning and discussion with like-minded traders." }
+  { "id": "community", "title": "Trading Community", "line": "Join our growing community.", "detail": "Community access, announcements, learning and discussion with like-minded traders." },
+  { "id": "ipo", "title": "IPO Analysis", "line": "New IPOs checked before you apply.", "detail": "A new IPO explained in plain words — what the company does, what to check before applying, and the risks to keep in mind. Education only, never a guarantee." }
 ]
