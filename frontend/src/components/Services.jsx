@@ -82,9 +82,14 @@ export default function Services({ onContact }) {
                 >
                   <span className="service-img-wrap" aria-hidden="true">
                     <img src={IMAGES[s.id]} alt="" loading="lazy" />
-                    <span className="service-icon service-icon-float">
-                      <Icon />
-                    </span>
+                  </span>
+                  {/* Icon sits OUTSIDE the image wrap: the wrap has
+                      overflow:hidden (to clip the photo zoom), which cut
+                      off the bottom 24px of the icon when it lived inside
+                      it (bottom:-24px). Positioned against the card instead,
+                      it straddles the photo/body edge fully visible. */}
+                  <span className="service-icon service-icon-float" aria-hidden="true">
+                    <Icon />
                   </span>
                   <span className="service-body">
                     <h3>{s.title}</h3>
