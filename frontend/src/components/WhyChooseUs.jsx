@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { IconBell, IconBook, IconChart, IconPeople, IconShield, IconArrow } from './Icons'
+import Reveal from './Reveal'
 
 const ITEMS = [
   { icon: IconShield, title: 'Expert Insights', text: 'Research-driven market analysis.' },
@@ -12,7 +13,7 @@ export default function WhyChooseUs() {
   return (
     <section className="section why" id="why-choose-us">
       <div className="container why-grid">
-        <div>
+        <Reveal>
           <p className="eyebrow light">Why Choose Us —</p>
           <h2>
             Your Trusted <span className="hero-accent">Trading Partner</span>
@@ -27,25 +28,29 @@ export default function WhyChooseUs() {
             “Real-Time Updates” means timely updates shared on WhatsApp / Telegram — this site does not run a
             live price feed.
           </p>
-        </div>
+        </Reveal>
         <div className="why-items">
-          {ITEMS.map((item) => (
-            <div className="why-item" key={item.title}>
-              <span className="why-icon" aria-hidden="true">
-                <item.icon />
-              </span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+          {ITEMS.map((item, i) => (
+            <Reveal key={item.title} delay={i * 70} className="why-item-reveal">
+              <div className="why-item why-item-card">
+                <span className="why-icon" aria-hidden="true">
+                  <item.icon />
+                </span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
               </div>
-            </div>
+            </Reveal>
           ))}
-          <img
-            src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1200"
-            alt="People discussing charts and reports around a table — illustrative community photo"
-            className="why-img"
-            loading="lazy"
-          />
+          <Reveal delay={280} className="why-img-reveal">
+            <img
+              src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="People discussing charts and reports around a table — illustrative community photo"
+              className="why-img"
+              loading="lazy"
+            />
+          </Reveal>
         </div>
       </div>
     </section>
