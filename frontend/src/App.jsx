@@ -5,7 +5,6 @@ import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
 import ContactForm from './components/ContactForm'
 import PopupForm from './components/PopupForm'
-import { hasContactSubmitted } from './utils/contactSubmitted'
 import Home from './pages/Home'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
@@ -30,38 +29,15 @@ export default function App() {
   const { pathname } = useLocation()
 
   // Auto-popup: 10s after the home page loads, show the contact popup
-  // once per browser session — never on /privacy, /terms or 404, and
-  // never while another modal is already open (then it is skipped for
-  // this session). Closing it never shows it again this session. And
-  // once the visitor has successfully submitted the contact form or
-  // the popup form, the popup never appears again, in any session.
+  // on EVERY visit — no once-per-session flag, no never-after-submit
+  // suppression. Never on /privacy, /terms or 404, and never stacked on
+  // top of another modal that is already open (then it is skipped for
+  // this load only; the next visit tries again).
   useEffect(() => {
     if (pathname !== '/') return undefined
-    if (hasContactSubmitted()) return undefined
-    let shown = false
-    try {
-      shown = sessionStorage.getItem('nexatrade-popup-shown') === '1'
-    } catch {
-      shown = false
-    }
-    if (shown) return undefined
     const timer = setTimeout(() => {
-      // Submitted in the meantime (e.g. via the contact form) — never show.
-      if (hasContactSubmitted()) return
-      // A modal (contact / testimonial) is already open — skip this session.
-      if (document.querySelector('.modal-backdrop')) {
-        try {
-          sessionStorage.setItem('nexatrade-popup-shown', '1')
-        } catch {
-          // Storage blocked — popup simply won't re-fire this load.
-        }
-        return
-      }
-      try {
-        sessionStorage.setItem('nexatrade-popup-shown', '1')
-      } catch {
-        // Storage blocked — still show it this once.
-      }
+      // A modal (contact / testimonial) is already open — skip this load.
+      if (document.querySelector('.modal-backdrop')) return
       setPopupOpen(true)
     }, 10000)
     return () => clearTimeout(timer)
