@@ -70,6 +70,9 @@ one value there and redeploy.
 - **Testimonials are SAMPLE-labelled.** The section is live with 3 cards, each clearly marked
   SAMPLE with generic text. No real-sounding names or reviews are invented. Replace them 1-to-1 in
   `frontend/src/content/testimonials.json` when real testimonials (with permission) arrive.
+  Visitors can also post their own testimonial with the "Say Something" button — it is saved in
+  their own browser only (localStorage key `nexatrade-testimonials`) and appears on that device
+  only, because there is no backend/database. It is not shared site-wide.
 - **Expert photo is an initials avatar ("VG").** No stock person's photo is presented as
   Vikash Gautam. The laughing-professional stock photo (Pexels 2379004) is used only as an
   illustrative community photo, captioned as such. When Vikash's real photo is supplied, set

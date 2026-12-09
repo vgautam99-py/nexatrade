@@ -434,3 +434,78 @@ img { max-width: 100%; display: block; }
   .hero-stat dd { font-size: 22px; }
 }
 
+
+/* ============ Testimonial card redesign (reference template) ============ */
+.t-head { display: flex; align-items: center; gap: 14px; }
+.t-avatar {
+  flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--nt-white); font-family: var(--nt-font-heading); font-size: 20px; font-weight: 800;
+}
+.t-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.t-who strong { font-size: 17px; color: var(--nt-navy); }
+.t-sub { font-size: 13px; color: var(--nt-slate); }
+.t-quote { border-top: 1px solid var(--nt-border); margin-top: 16px; padding-top: 16px; }
+.t-foot { display: flex; align-items: center; margin-top: 16px; }
+.t-stars { font-size: 18px; letter-spacing: 2px; line-height: 1; }
+.t-stars .star-filled { color: #f59e0b; }
+.t-stars .star-empty { color: #e2e8f0; }
+.say-something-row { display: flex; justify-content: center; margin-top: 24px; }
+.btn-say {
+  background: var(--nt-navy); color: var(--nt-white); border: 0; border-radius: 12px;
+  padding: 14px 28px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(13, 34, 59, 0.2);
+}
+.btn-say:hover { background: var(--nt-emerald); }
+
+/* ============ Expert highlights + CTAs ============ */
+.expert-highlights { list-style: none; margin: 16px 0 20px; padding: 0; display: grid; gap: 8px; }
+.expert-highlights li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.expert-highlights li::before {
+  content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--nt-emerald);
+}
+.expert-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ============ Testimonial form modal ============ */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 80; background: rgba(13, 34, 59, 0.6);
+  display: grid; place-items: center; padding: 20px; overflow-y: auto;
+}
+.modal {
+  position: relative; width: 100%; max-width: 520px; background: var(--nt-white);
+  border-radius: 16px; padding: 28px; box-shadow: 0 24px 64px rgba(13, 34, 59, 0.35); margin: auto;
+}
+.modal h3 { margin: 0 0 6px; font-size: 24px; }
+.modal-sub { color: var(--nt-slate); font-size: 14px; margin: 0 0 20px; }
+.modal-close {
+  position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--nt-border); background: var(--nt-light-gray); color: var(--nt-navy);
+  display: grid; place-items: center; cursor: pointer;
+}
+.modal-close:hover { background: var(--nt-border); }
+.modal-close svg { width: 18px; height: 18px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; flex: 1; }
+.form-field > span { font-weight: 600; font-size: 14px; color: var(--nt-navy); }
+.form-field input, .form-field textarea {
+  font: inherit; font-size: 15px; color: var(--nt-navy); background: var(--nt-white);
+  border: 1px solid var(--nt-border); border-radius: 10px; padding: 11px 12px; width: 100%;
+}
+.form-field input:focus, .form-field textarea:focus {
+  outline: none; border-color: var(--nt-emerald); box-shadow: 0 0 0 3px rgba(8, 166, 90, 0.15);
+}
+.form-field textarea { resize: vertical; min-height: 96px; }
+.form-row { display: flex; gap: 12px; }
+.star-picker { display: flex; gap: 4px; }
+.star-btn {
+  background: none; border: 0; padding: 2px; font-size: 28px; line-height: 1; cursor: pointer; color: #e2e8f0;
+}
+.star-btn.star-on { color: #f59e0b; }
+.star-btn:hover { transform: scale(1.15); }
+.form-error { color: #dc2626; font-size: 14px; font-weight: 600; margin: 0 0 12px; }
+.form-submit { width: 100%; justify-content: center; }
+.form-note { font-size: 12px; color: var(--nt-slate); text-align: center; margin: 12px 0 0; }
+@media (max-width: 560px) {
+  .form-row { flex-direction: column; gap: 0; }
+  .modal { padding: 22px 18px; }
+  .expert-ctas { flex-direction: column; }
+  .expert-ctas .btn { justify-content: center; }
+}

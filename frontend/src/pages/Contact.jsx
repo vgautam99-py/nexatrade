@@ -1,25 +1,12 @@
 import { TelegramButton, WhatsAppButton } from '../components/CtaButton'
-import { useContact } from '../config/ContactContext'
-import { IconArrow, IconCopy, IconTelegram, IconWhatsApp } from '../components/Icons'
+import { IconArrow, IconTelegram, IconWhatsApp } from '../components/Icons'
 import expert from '../content/expert.json'
-import { useToast } from '../components/Toast'
 
 // Direct contact page — no form, no database (PRD v1.2 §5.2).
 // Telegram is active: the card links straight to the t.me URL in
 // config/contact.js, same as WhatsApp.
+// No email is shown anywhere on the site (owner's request).
 export default function Contact() {
-  const { telegramUrl } = useContact()
-  const showToast = useToast()
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(expert.email)
-      showToast('Email copied')
-    } catch {
-      showToast('Email: ' + expert.email)
-    }
-  }
-
   return (
     <main className="section contact-page">
       <div className="container">
@@ -53,13 +40,6 @@ export default function Contact() {
             <p className="contact-note">Opens the Telegram app, or Telegram Web in your browser.</p>
           </article>
         </div>
-
-        <p className="contact-email">
-          Prefer email? Write to <a href={`mailto:${expert.email}`}>{expert.email}</a>{' '}
-          <button type="button" className="copy-btn" onClick={copyEmail}>
-            <IconCopy /> Copy email
-          </button>
-        </p>
       </div>
     </main>
   )

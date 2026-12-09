@@ -1,5 +1,29 @@
 [
-  { "id": "sample-1", "sample": true, "permission": false, "name": "Sample testimonial 1", "role": "—", "text": "Sample testimonial — real reviews coming soon. This slot will be replaced with a real testimonial (real name, real words, with permission) as soon as one is supplied." },
-  { "id": "sample-2", "sample": true, "permission": false, "name": "Sample testimonial 2", "role": "—", "text": "Sample testimonial — real reviews coming soon. This slot will be replaced with a real testimonial (real name, real words, with permission) as soon as one is supplied." },
-  { "id": "sample-3", "sample": true, "permission": false, "name": "Sample testimonial 3", "role": "—", "text": "Sample testimonial — real reviews coming soon. This slot will be replaced with a real testimonial (real name, real words, with permission) as soon as one is supplied." }
+  {
+    "id": "sample-1",
+    "name": "Sample testimonial 1",
+    "permission": false,
+    "rating": 5,
+    "role": "—",
+    "sample": true,
+    "text": "Sample testimonial — real reviews coming soon. This slot will be replaced with a real testimonial (real name, real words, with permission) as soon as one is supplied."
+  },
+  {
+    "id": "sample-2",
+    "name": "Sample testimonial 2",
+    "permission": false,
+    "rating": 5,
+    "role": "—",
+    "sample": true,
+    "text": "Sample testimonial — real reviews coming soon. This slot will be replaced with a real testimonial (real name, real words, with permission) as soon as one is supplied."
+  },
+  {
+    "id": "sample-3",
+    "name": "Sample testimonial 3",
+    "permission": false,
+    "rating": 5,
+    "role": "—",
+    "sample": true,
+    "text": "Sample testimonial — real reviews coming soon. This slot will be replaced with a real testimonial (real name, real words, with permission) as soon as one is supplied."
+  }
 ]

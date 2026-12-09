@@ -1,7 +1,12 @@
 {
+  "bio": "Vikash Gautam runs NexaTrade — a place where traders learn to read the market with a clear head instead of chasing tips. He shares market insights, technical analysis and practical trading education in plain words, and talks to traders directly on WhatsApp and Telegram. No hype, no guaranteed returns — just honest learning, risk awareness and a community that trades smarter together.",
+  "highlights": [
+    "Based in Jaipur, India",
+    "Intraday, Swing & Technical Analysis",
+    "Trading education & a learning community",
+    "Direct 1-to-1 chat on WhatsApp & Telegram"
+  ],
   "name": "Vikash Gautam",
-  "email": "vikas1726gh@gmail.com",
-  "role": "Trading Expert \u2014 NexaTrade",
   "photo": "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=800",
-  "bio": "Vikash Gautam runs NexaTrade \u2014 sharing market insights, trading education and a learning community, and talking to traders directly on WhatsApp."
+  "role": "Trading Expert — NexaTrade"
 }

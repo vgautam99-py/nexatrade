@@ -40,9 +40,6 @@ export default function Footer() {
             <WhatsAppButton source="footer">Join WhatsApp</WhatsAppButton>
             <TelegramButton source="footer">Join Telegram</TelegramButton>
           </div>
-          <p className="footer-email">
-            <a href="mailto:vikas1726gh@gmail.com">vikas1726gh@gmail.com</a>
-          </p>
         </div>
       </div>
       <div className="container risk">
