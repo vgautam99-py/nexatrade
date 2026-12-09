@@ -3,9 +3,10 @@ import { WhatsAppButton } from './CtaButton'
 import { IconCopy, IconArrow } from './Icons'
 import { useToast } from './Toast'
 
-// Expert card — initials avatar "VG" only. A stock person's photo is
-// NEVER presented as Vikash Gautam (PRD v1.2 §1.3). When Vikash supplies a
-// real photo, set expert.json "photo" to its path and this renders it.
+// Expert card — the user asked for a professional man-in-a-suit photo here
+// so the expert looks professional. This is a stock photo placeholder:
+// when Vikash supplies his REAL photo, set expert.json "photo" to its
+// path and this renders that instead.
 export default function ExpertCard() {
   const showToast = useToast()
 

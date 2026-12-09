@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom'
-import { TelegramComingSoon, WhatsAppButton } from './CtaButton'
+import { WhatsAppButton } from './CtaButton'
+import { TelegramButton } from './CtaButton'
 import { useContact } from '../config/ContactContext'
-import { IconArrow, IconTelegram } from './Icons'
+import { IconArrow } from './Icons'
 
 const HERO_BG =
   'https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&cs=tinysrgb&w=1600'
 
 // Full-screen hero: candlestick-chart photo under a dark navy gradient
 // overlay so white text stays readable. Entrance animation is CSS only
-// (staggered .hero-anim delays). The stats row uses only verifiable
-// facts: 5 services, 4 steps, direct chat — no invented community size,
-// no returns, no market numbers.
+// (staggered .hero-anim delays, one element after another).
+// The stats row uses only verifiable facts: 5 services, 4 steps, direct
+// chat — no invented community size, no returns, no market numbers.
+// No "Market Updates" badge and no market strip anywhere on the page.
 export default function Hero() {
   const { telegramUrl } = useContact()
   return (
@@ -25,33 +27,28 @@ export default function Hero() {
     >
       <div className="container hero-full-inner">
         <div className="hero-copy hero-copy-light">
-          <p className="hero-badge hero-badge-glass hero-anim" style={{ animationDelay: '0.05s' }}>
-            <span className="dot" aria-hidden="true" /> Market Updates
-          </p>
-          <h1 className="hero-anim" style={{ animationDelay: '0.15s' }}>
+          <h1 className="hero-anim" style={{ animationDelay: '0.1s' }}>
             Trade the Markets.
             <span className="hero-accent"> Grow Your Wealth.</span>
           </h1>
-          <p className="hero-sub hero-sub-light hero-anim" style={{ animationDelay: '0.25s' }}>
+          <p className="hero-sub hero-sub-light hero-anim" style={{ animationDelay: '0.2s' }}>
             Get expert insights, technical analysis and trading education to make informed decisions in the
             stock market — then talk to the expert directly, one tap away.
           </p>
-          <div className="hero-ctas hero-anim" style={{ animationDelay: '0.35s' }}>
+          <div className="hero-ctas hero-anim" style={{ animationDelay: '0.3s' }}>
             <WhatsAppButton source="hero">
               Join on WhatsApp <IconArrow />
             </WhatsAppButton>
             {telegramUrl ? (
-              <a href={telegramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-telegram">
-                <IconTelegram /> Join Telegram <IconArrow />
-              </a>
-            ) : (
-              <TelegramComingSoon />
-            )}
+              <TelegramButton source="hero">
+                Join Telegram <IconArrow />
+              </TelegramButton>
+            ) : null}
             <Link to="/contact" className="btn btn-hero-ghost">
               Talk to Expert <IconArrow />
             </Link>
           </div>
-          <dl className="hero-stats hero-anim" style={{ animationDelay: '0.45s' }}>
+          <dl className="hero-stats hero-anim" style={{ animationDelay: '0.4s' }}>
             <div className="hero-stat">
               <dt>Services</dt>
               <dd>5</dd>
@@ -65,17 +62,17 @@ export default function Hero() {
               <dd>Direct</dd>
             </div>
           </dl>
-          <p className="hero-trust hero-trust-light hero-anim" style={{ animationDelay: '0.55s' }}>
+          <p className="hero-trust hero-trust-light hero-anim" style={{ animationDelay: '0.45s' }}>
             Education-first · No guaranteed returns · Talk before you decide
           </p>
         </div>
-        <figure className="hero-float-card hero-anim" style={{ animationDelay: '0.5s' }}>
+        <figure className="hero-float-card hero-anim" style={{ animationDelay: '0.45s' }}>
           <img
-            src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1200"
-            alt="Smiling professional — illustrative stock photo of a community member, not the expert"
+            src="https://images.pexels.com/photos/937481/pexels-photo-937481.jpeg?auto=compress&cs=tinysrgb&w=800"
+            alt="Professional man in a suit — illustrative stock photo, not the expert"
             loading="lazy"
           />
-          <figcaption>Learn with a community — illustrative photo, not the expert.</figcaption>
+          <figcaption>Trade with confidence — illustrative photo, not the expert.</figcaption>
         </figure>
       </div>
     </section>

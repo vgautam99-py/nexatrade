@@ -20,7 +20,7 @@ services, then talk to the expert / join the community on **WhatsApp** or **Tele
 | Expert | Vikash Gautam |
 | Email | vikas1726gh@gmail.com |
 | WhatsApp | +91 74248 83950 → https://wa.me/917424883950 |
-| Telegram | **NOT SET YET — see below** |
+| Telegram | Active → https://t.me/+917424883950 |
 
 ## Run locally
 
@@ -59,10 +59,10 @@ no files live in any chat/memory; the code is only here, in `nexatrade-website/`
 
 ## Deliberately hidden / placeholder — read before launch
 
-- **Telegram is hidden on purpose.** A phone number does not make a `t.me` link. All Telegram
-  buttons are hidden until a real `t.me` link is set in `frontend/src/config/contact.js`
-  (`telegramUrl`). The site shows a "Telegram — coming soon" note instead of a dead link.
-  Set the link there, redeploy, and the buttons appear automatically.
+**Telegram is active.** Telegram buttons link to `https://t.me/+917424883950`
+(chat with Vikash Gautam on Telegram via his phone number), set as `telegramUrl` in
+`frontend/src/config/contact.js`. If a `@username` link is ever preferred, swap that
+one value there and redeploy.
 - **Market strip shows no numbers.** `frontend/src/content/market.json` ships with `null` values.
   The strip shows "Market updates — snapshot coming soon" until a verified snapshot (value + `asOf`
   date/time + source) is entered. No NIFTY / SENSEX numbers are invented, and the badge never says

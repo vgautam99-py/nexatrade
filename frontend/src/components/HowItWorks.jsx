@@ -4,7 +4,7 @@ import Reveal from './Reveal'
 const STEPS = [
   { icon: IconSearch, title: 'Explore Our Services', text: 'Learn about our trading services and insights.' },
   { icon: IconPeople, title: 'Join Our Community', text: 'Connect on WhatsApp or Telegram.' },
-  { icon: IconBell, title: 'Get Market Updates', text: 'Receive timely updates and analysis.' },
+  { icon: IconBell, title: 'Get Daily Updates', text: 'Receive timely updates and analysis on WhatsApp / Telegram.' },
   { icon: IconChart, title: 'Make Informed Decisions', text: 'Use the insights to trade smarter.' },
 ]
 

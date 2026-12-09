@@ -1,5 +1,4 @@
 import Hero from '../components/Hero'
-import MarketStrip from '../components/MarketStrip'
 import Services from '../components/Services'
 import WhyChooseUs from '../components/WhyChooseUs'
 import ExpertCard from '../components/ExpertCard'
@@ -15,7 +14,6 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <MarketStrip />
       <Services />
       <WhyChooseUs />
       <Reveal className="expert-reveal">

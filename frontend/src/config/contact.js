@@ -1,12 +1,12 @@
 // Public contact config — the ONLY source of contact details now.
 // Frontend-only site: there is no backend.
-// To enable Telegram, set telegramUrl below to a real t.me link and redeploy.
-// A phone number does NOT make a t.me link, so telegramUrl stays null
-// until a real Telegram username / invite URL is supplied.
+// Telegram is ACTIVE: telegramUrl is the t.me link for Vikash's number
+// (verified: Telegram resolves it to a chat with +91 74248 83950).
+// To change it later, edit telegramUrl below and redeploy.
 export const FALLBACK_CONTACT = {
   whatsappNumber: '917424883950',
   whatsappLabel: 'Chat on WhatsApp',
-  telegramUrl: null,
+  telegramUrl: 'https://t.me/+917424883950',
   telegramLabel: 'Join on Telegram',
 }
 

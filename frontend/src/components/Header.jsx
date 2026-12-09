@@ -1,14 +1,13 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import services from '../content/services.json'
-import { TelegramButton, TelegramComingSoon, WhatsAppButton } from './CtaButton'
+import { TelegramButton, WhatsAppButton } from './CtaButton'
 import { IconClose, IconMenu } from './Icons'
 import { useContact } from '../config/ContactContext'
 
 const NAV = [
   { label: 'Home', to: '/', anchor: null },
   { label: 'Services', to: '/', anchor: 'services', dropdown: true },
-  { label: 'Market Insights', to: '/', anchor: 'market' },
   { label: 'Education', to: '/', anchor: 'services' },
   { label: 'About', to: '/', anchor: 'expert' },
   { label: 'FAQ', to: '/', anchor: 'faq' },
@@ -83,13 +82,13 @@ export default function Header() {
           </Link>
           <div className="nav-ctas">
             <WhatsAppButton source="header">Join WhatsApp</WhatsAppButton>
-            {telegramUrl ? <TelegramButton source="header">Join Telegram</TelegramButton> : <TelegramComingSoon />}
+            <TelegramButton source="header">Join Telegram</TelegramButton>
           </div>
         </nav>
 
         <div className="header-ctas">
           <WhatsAppButton source="header">Join WhatsApp</WhatsAppButton>
-          {telegramUrl ? <TelegramButton source="header">Join Telegram</TelegramButton> : null}
+          <TelegramButton source="header">Join Telegram</TelegramButton>
         </div>
 
         <button

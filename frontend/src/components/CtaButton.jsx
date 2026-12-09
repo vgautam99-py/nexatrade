@@ -25,8 +25,7 @@ export function WhatsAppButton({ source, service, children, className = '', vari
 export function TelegramButton({ source, children, className = '', variant = 'primary' }) {
   const { telegramUrl } = useContact()
   const showToast = useToast()
-  // Telegram is HIDDEN until a username is configured — a phone number
-  // does not make a t.me link, so no Telegram button is rendered at all.
+  // Telegram is ACTIVE — telegramUrl is set in config/contact.js.
   if (!telegramUrl) return null
   return (
     <a
@@ -39,16 +38,5 @@ export function TelegramButton({ source, children, className = '', variant = 'pr
       <IconTelegram />
       {children || 'Join Telegram'}
     </a>
-  )
-}
-
-// Placeholder shown only where the design calls for a Telegram button but
-// none is configured yet — explains the state instead of linking nowhere.
-export function TelegramComingSoon({ className = '' }) {
-  return (
-    <span className={`btn btn-telegram btn-disabled ${className}`} title="Telegram link coming soon">
-      <IconTelegram />
-      Telegram — coming soon
-    </span>
   )
 }

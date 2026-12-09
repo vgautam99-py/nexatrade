@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { TelegramButton, TelegramComingSoon, WhatsAppButton } from './CtaButton'
+import { TelegramButton, WhatsAppButton } from './CtaButton'
 import { useContact } from '../config/ContactContext'
 
 // Legal texts (Privacy Policy / Terms / Disclaimer / Risk Disclosure) are
@@ -23,7 +23,6 @@ export default function Footer() {
           <h3>Quick Links</h3>
           <Link to="/">Home</Link>
           <a href="#services">Services</a>
-          <a href="#market">Market Insights</a>
           <a href="#expert">About</a>
         </nav>
         <div>
@@ -39,7 +38,7 @@ export default function Footer() {
           <h3>Connect With Us</h3>
           <div className="footer-ctas">
             <WhatsAppButton source="footer">Join WhatsApp</WhatsAppButton>
-            {telegramUrl ? <TelegramButton source="footer">Join Telegram</TelegramButton> : <TelegramComingSoon />}
+            <TelegramButton source="footer">Join Telegram</TelegramButton>
           </div>
           <p className="footer-email">
             <a href="mailto:vikas1726gh@gmail.com">vikas1726gh@gmail.com</a>
