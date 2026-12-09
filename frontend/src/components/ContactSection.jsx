@@ -186,7 +186,7 @@ export default function ContactSection() {
               value={message}
               onChange={change('message', setMessage)}
               placeholder="What do you want to ask?"
-              rows={4}
+              rows={6}
               maxLength={500}
             />
             {errors.message && (

@@ -175,6 +175,10 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 12px 32px rgba(13, 34, 59, 0.08);
 }
 .contact-card h3 { font-size: 22px; margin-bottom: 16px; }
+/* Roomier fields in the section form: taller inputs and a much taller
+   message box, so Profession and Message never look cramped. */
+.contact-card .form-field input { padding: 14px; font-size: 16px; }
+.contact-card .form-field textarea { min-height: 170px; padding: 14px; font-size: 16px; }
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: 1fr; gap: 28px; }
   .contact-card { padding: 24px 20px; }
