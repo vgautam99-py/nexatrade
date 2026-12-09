@@ -2,10 +2,14 @@ import { useEffect, useState } from 'react'
 import { IconClose } from './Icons'
 import { useToast } from './Toast'
 import { FORMSUBMIT_URL } from './TestimonialForm'
+import { useFormValidation, validateContactValues } from '../utils/formValidation'
 
 // "Prefer email?" modal — sends a contact message to the expert via
 // FormSubmit (no backend needed). The expert's email address is in code
 // only and is never displayed anywhere on the site.
+// Validation: shared rules from utils/formValidation — inline red
+// messages under each field, red border on the invalid field, first
+// invalid field focused on submit, live re-check while fixing an error.
 export default function ContactForm({ open, onClose }) {
   const showToast = useToast()
   const [name, setName] = useState('')
@@ -13,8 +17,9 @@ export default function ContactForm({ open, onClose }) {
   const [email, setEmail] = useState('')
   const [profession, setProfession] = useState('')
   const [message, setMessage] = useState('')
-  const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
+  const { errors, fieldRefs, validateAll, revalidateField, focusFirstInvalid, resetValidation } =
+    useFormValidation(validateContactValues)
 
   // Close on Escape, and lock page scroll while the modal is open.
   useEffect(() => {
@@ -33,22 +38,32 @@ export default function ContactForm({ open, onClose }) {
 
   if (!open) return null
 
+  const values = () => ({ name, phone, email, message })
+
+  // Update a field; if it already shows an error, re-validate it live
+  // so the message clears as the user fixes it.
+  const change = (field, setter) => (e) => {
+    const v = e.target.value
+    setter(v)
+    if (errors[field]) revalidateField(field, { ...values(), [field]: v })
+  }
+
   const reset = () => {
     setName('')
     setPhone('')
     setEmail('')
     setProfession('')
     setMessage('')
-    setError('')
+    resetValidation()
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setError('Please add your name, email and message.')
+    const { isValid, firstInvalid } = validateAll(values())
+    if (!isValid) {
+      focusFirstInvalid(firstInvalid)
       return
     }
-    setError('')
     setSending(true)
     try {
       const res = await fetch(FORMSUBMIT_URL, {
@@ -99,32 +114,67 @@ export default function ContactForm({ open, onClose }) {
             <span>Name *</span>
             <input
               type="text"
+              required
+              ref={(el) => {
+                fieldRefs.current.name = el
+              }}
+              aria-invalid={!!errors.name}
+              aria-describedby={errors.name ? 'contact-name-error' : undefined}
+              className={errors.name ? 'field-invalid' : ''}
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={change('name', setName)}
               placeholder="Your name"
               maxLength={60}
             />
+            {errors.name && (
+              <span className="field-error" id="contact-name-error" role="alert">
+                {errors.name}
+              </span>
+            )}
           </label>
           <div className="form-row">
             <label className="form-field">
               <span>Contact Number</span>
               <input
                 type="tel"
+                ref={(el) => {
+                  fieldRefs.current.phone = el
+                }}
+                aria-invalid={!!errors.phone}
+                aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
+                className={errors.phone ? 'field-invalid' : ''}
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={change('phone', setPhone)}
                 placeholder="e.g. +91 98XXX XXXXX"
                 maxLength={20}
               />
+              {errors.phone && (
+                <span className="field-error" id="contact-phone-error" role="alert">
+                  {errors.phone}
+                </span>
+              )}
             </label>
             <label className="form-field">
               <span>Email *</span>
               <input
                 type="email"
+                required
+                ref={(el) => {
+                  fieldRefs.current.email = el
+                }}
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                className={errors.email ? 'field-invalid' : ''}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={change('email', setEmail)}
                 placeholder="you@example.com"
                 maxLength={80}
               />
+              {errors.email && (
+                <span className="field-error" id="contact-email-error" role="alert">
+                  {errors.email}
+                </span>
+              )}
             </label>
           </div>
           <label className="form-field">
@@ -140,18 +190,25 @@ export default function ContactForm({ open, onClose }) {
           <label className="form-field">
             <span>Message *</span>
             <textarea
+              required
+              ref={(el) => {
+                fieldRefs.current.message = el
+              }}
+              aria-invalid={!!errors.message}
+              aria-describedby={errors.message ? 'contact-message-error' : undefined}
+              className={errors.message ? 'field-invalid' : ''}
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={change('message', setMessage)}
               placeholder="What do you want to ask?"
               rows={4}
               maxLength={500}
             />
+            {errors.message && (
+              <span className="field-error" id="contact-message-error" role="alert">
+                {errors.message}
+              </span>
+            )}
           </label>
-          {error && (
-            <p className="form-error" role="alert">
-              {error}
-            </p>
-          )}
           <button type="submit" className="btn btn-whatsapp form-submit" disabled={sending}>
             {sending ? 'Sending…' : 'Submit'}
           </button>

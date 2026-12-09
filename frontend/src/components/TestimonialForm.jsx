@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { IconClose } from './Icons'
 import { useToast } from './Toast'
+import { useFormValidation, validateTestimonialValues } from '../utils/formValidation'
 
 export const STORAGE_KEY = 'nexatrade-testimonials'
 
@@ -10,6 +11,10 @@ export const STORAGE_KEY = 'nexatrade-testimonials'
 // only — AND emailed to the expert via FormSubmit (no backend needed).
 // The email send never blocks the on-site post: if it fails, the
 // testimonial still appears locally and the toast still shows.
+// Validation: shared rules from utils/formValidation — inline red
+// messages, red border on the invalid field, first invalid field focused
+// on submit, live re-check while fixing an error. The star picker
+// defaults to 5 stars, so the "pick a rating" rule is only a safety net.
 export const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/vikas1726gh@gmail.com'
 
 export function emailTestimonial(testimonial) {
@@ -46,7 +51,8 @@ export default function TestimonialForm({ open, onClose, onPosted }) {
   const [place, setPlace] = useState('')
   const [rating, setRating] = useState(5)
   const [message, setMessage] = useState('')
-  const [error, setError] = useState('')
+  const { errors, fieldRefs, validateAll, revalidateField, focusFirstInvalid, resetValidation } =
+    useFormValidation(validateTestimonialValues)
 
   // Close on Escape, and lock page scroll while the modal is open.
   useEffect(() => {
@@ -65,19 +71,30 @@ export default function TestimonialForm({ open, onClose, onPosted }) {
 
   if (!open) return null
 
+  const values = () => ({ name, message, rating })
+
+  // Update a field; if it already shows an error, re-validate it live
+  // so the message clears as the user fixes it.
+  const change = (field, setter) => (e) => {
+    const v = e.target.value
+    setter(v)
+    if (errors[field]) revalidateField(field, { ...values(), [field]: v })
+  }
+
   const reset = () => {
     setName('')
     setProfession('')
     setPlace('')
     setRating(5)
     setMessage('')
-    setError('')
+    resetValidation()
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (!name.trim() || !message.trim()) {
-      setError('Please add your name and your message.')
+    const { isValid, firstInvalid } = validateAll(values())
+    if (!isValid) {
+      focusFirstInvalid(firstInvalid)
       return
     }
     const testimonial = {
@@ -122,11 +139,23 @@ export default function TestimonialForm({ open, onClose, onPosted }) {
             <span>Name *</span>
             <input
               type="text"
+              required
+              ref={(el) => {
+                fieldRefs.current.name = el
+              }}
+              aria-invalid={!!errors.name}
+              aria-describedby={errors.name ? 'testi-name-error' : undefined}
+              className={errors.name ? 'field-invalid' : ''}
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={change('name', setName)}
               placeholder="Your name"
               maxLength={60}
             />
+            {errors.name && (
+              <span className="field-error" id="testi-name-error" role="alert">
+                {errors.name}
+              </span>
+            )}
           </label>
           <div className="form-row">
             <label className="form-field">
@@ -167,22 +196,34 @@ export default function TestimonialForm({ open, onClose, onPosted }) {
                 </button>
               ))}
             </div>
+            {errors.rating && (
+              <span className="field-error" role="alert">
+                {errors.rating}
+              </span>
+            )}
           </div>
           <label className="form-field">
             <span>Message *</span>
             <textarea
+              required
+              ref={(el) => {
+                fieldRefs.current.message = el
+              }}
+              aria-invalid={!!errors.message}
+              aria-describedby={errors.message ? 'testi-message-error' : undefined}
+              className={errors.message ? 'field-invalid' : ''}
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={change('message', setMessage)}
               placeholder="What do you want to say about NexaTrade?"
               rows={4}
               maxLength={500}
             />
+            {errors.message && (
+              <span className="field-error" id="testi-message-error" role="alert">
+                {errors.message}
+              </span>
+            )}
           </label>
-          {error && (
-            <p className="form-error" role="alert">
-              {error}
-            </p>
-          )}
           <button type="submit" className="btn btn-whatsapp form-submit">
             Post testimonial
           </button>

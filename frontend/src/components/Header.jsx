@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import services from '../content/services.json'
 import { TelegramButton, WhatsAppButton } from './CtaButton'
@@ -13,12 +13,26 @@ const NAV = [
 ]
 
 // No /contact page: the Contact nav item opens the contact-form modal.
+// Transparent over the hero: the header is fixed over the full-screen
+// hero photo with white links/logo until the user starts scrolling
+// (scrollY > 10), then it turns solid white with dark navy links. On
+// non-home pages (white background) it is solid white from page load.
 export default function Header({ onContact }) {
   const [open, setOpen] = useState(false)
   const [dropOpen, setDropOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const { telegramUrl } = useContact()
   const location = useLocation()
   const navigate = useNavigate()
+  const isHome = location.pathname === '/'
+  const isTop = isHome && !scrolled
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const goAnchor = (e, anchor) => {
     e.preventDefault()
@@ -35,7 +49,7 @@ export default function Header({ onContact }) {
   }
 
   return (
-    <header className="site-header">
+    <header className={`site-header${isTop ? ' is-top' : ' is-scrolled'}`}>
       <div className="container header-inner">
         <Link to="/" className="brand" onClick={() => setOpen(false)} aria-label="NexaTrade — home">
           <span className="brand-wordmark">Nexa<span className="brand-wordmark-accent">Trade</span></span>

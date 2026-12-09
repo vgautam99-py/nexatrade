@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
 import ContactForm from './components/ContactForm'
+import PopupForm from './components/PopupForm'
 import Home from './pages/Home'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
@@ -24,6 +25,41 @@ function ScrollToTop() {
 export default function App() {
   const [contactOpen, setContactOpen] = useState(false)
   const openContact = useCallback(() => setContactOpen(true), [])
+  const [popupOpen, setPopupOpen] = useState(false)
+  const { pathname } = useLocation()
+
+  // Auto-popup: 7s after the home page loads, show the contact popup
+  // once per browser session — never on /privacy, /terms or 404, and
+  // never while another modal is already open (then it is skipped for
+  // this session). Closing it never shows it again this session.
+  useEffect(() => {
+    if (pathname !== '/') return undefined
+    let shown = false
+    try {
+      shown = sessionStorage.getItem('nexatrade-popup-shown') === '1'
+    } catch {
+      shown = false
+    }
+    if (shown) return undefined
+    const timer = setTimeout(() => {
+      // A modal (contact / testimonial) is already open — skip this session.
+      if (document.querySelector('.modal-backdrop')) {
+        try {
+          sessionStorage.setItem('nexatrade-popup-shown', '1')
+        } catch {
+          // Storage blocked — popup simply won't re-fire this load.
+        }
+        return
+      }
+      try {
+        sessionStorage.setItem('nexatrade-popup-shown', '1')
+      } catch {
+        // Storage blocked — still show it this once.
+      }
+      setPopupOpen(true)
+    }, 7000)
+    return () => clearTimeout(timer)
+  }, [pathname])
 
   return (
     <div className="app">
@@ -38,6 +74,7 @@ export default function App() {
       <Footer onContact={openContact} />
       <FloatingWhatsApp />
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
+      <PopupForm open={popupOpen} onClose={() => setPopupOpen(false)} />
     </div>
   )
 }

@@ -108,7 +108,7 @@ export default function Services({ onContact }) {
                           className="service-action service-action-tg"
                           onClick={() => showToast('Opening Telegram…')}
                         >
-                          <IconTelegram /> Telegram
+                          <IconTelegram /> Chat on Telegram <IconArrow />
                         </a>
                       ) : null}
                     </span>
