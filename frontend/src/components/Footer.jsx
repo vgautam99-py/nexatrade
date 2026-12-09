@@ -70,7 +70,10 @@ export default function Footer({ onContact }) {
           guaranteed profits, risk-free trading or any specific returns. Do your own research and consult a
           SEBI-registered investment adviser where personalised advice is needed.
         </p>
-        <p>© {new Date().getFullYear()} NexaTrade. All rights reserved.</p>
+      </div>
+      <div className="container footer-bottom">
+        <p>Copyright © {new Date().getFullYear()} NexaTrade. All rights reserved.</p>
+        <p>Created and maintained by SIIIT</p>
       </div>
     </footer>
   )
