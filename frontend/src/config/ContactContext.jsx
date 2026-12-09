@@ -1,10 +1,13 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext } from 'react'
 import { FALLBACK_CONTACT, buildWhatsAppUrlFor } from './contact'
 
+// Frontend-only: contact details live in ./contact.js (FALLBACK_CONTACT).
+// There is no backend / /api/v1/config anymore — edit contact.js to change
+// the WhatsApp number or add a Telegram URL, then redeploy.
 const ContactContext = createContext({
   whatsappNumber: FALLBACK_CONTACT.whatsappNumber,
-  telegramUrl: null,
-  loaded: false,
+  telegramUrl: FALLBACK_CONTACT.telegramUrl,
+  loaded: true,
 })
 
 export function useContact() {
@@ -12,33 +15,11 @@ export function useContact() {
 }
 
 export function ContactProvider({ children }) {
-  const [contact, setContact] = useState({
+  const contact = {
     whatsappNumber: FALLBACK_CONTACT.whatsappNumber,
-    telegramUrl: null,
-    loaded: false,
-  })
-
-  useEffect(() => {
-    let cancelled = false
-    fetch('/api/v1/config')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (cancelled || !data) return
-        setContact({
-          // Server value wins when present; fallback keeps the page working.
-          whatsappNumber: data.whatsappNumber || FALLBACK_CONTACT.whatsappNumber,
-          telegramUrl: data.telegramUrl || null,
-          loaded: true,
-        })
-      })
-      .catch(() => {
-        if (!cancelled) setContact((c) => ({ ...c, loaded: true }))
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
+    telegramUrl: FALLBACK_CONTACT.telegramUrl,
+    loaded: true,
+  }
   return <ContactContext.Provider value={contact}>{children}</ContactContext.Provider>
 }
 

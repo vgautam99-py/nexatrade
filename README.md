@@ -3,10 +3,12 @@
 Stock trading expert connect website: visitors see what the expert does (with proof), see the
 services, then talk to the expert / join the community on **WhatsApp** or **Telegram** — in one tap.
 
-- **Frontend:** React + Vite (`frontend/`)
-- **Backend:** Node + Express (`backend/`) — serves the React build, `GET /api/v1/health`, `GET /api/v1/config`
-- **Database:** none. No login, no payment, no in-website chat. Content lives in
+- **Frontend only:** React + Vite (`frontend/`). No backend, no database.
+  No login, no payment, no in-website chat. Content lives in
   `frontend/src/content/*.json` (services, testimonials, FAQs, market snapshot, expert).
+  Contact details (WhatsApp number, Telegram link) live in
+  `frontend/src/config/contact.js` — WhatsApp / Telegram are direct links,
+  nothing is sent through a server.
 - **Specs:** PRD v1.2 / TRD v1.2 (see `../nexatrade/` in the parent workspace, or ask for the docs).
 - **Brand:** NexaTrade Brand Kit v1.0 — Navy `#0D223B`, Emerald `#08A65A`, Mint `#12C987`,
   Telegram Blue `#2563EB`; Manrope headings, Inter body.
@@ -24,18 +26,12 @@ services, then talk to the expert / join the community on **WhatsApp** or **Tele
 
 ```bash
 npm run build   # installs deps + builds frontend into frontend/dist/
-npm start       # starts Express on http://localhost:3000
+npm run dev     # Vite dev server on http://localhost:5173
+npm run preview # serves the built site locally
 ```
 
-Then open http://localhost:3000 (home) and http://localhost:3000/contact.
-Frontend-only dev mode: `npm run dev:frontend` (Vite on :5173, proxies `/api` to :3000).
-
-Check the backend:
-
-```bash
-curl http://localhost:3000/api/v1/health   # {"status":"ok","service":"nexatrade",...}
-curl http://localhost:3000/api/v1/config   # public contact links only, no secrets
-```
+Then open http://localhost:5173 (home) and http://localhost:5173/contact.
+There is no backend server — the site is a static frontend only.
 
 ## Upload / push to GitHub
 
@@ -44,7 +40,7 @@ This folder **is** the repo — everything GitHub needs is inside it. From this 
 ```bash
 git init
 git add .
-git commit -m "NexaTrade v1.2 — React + Express website"
+git commit -m "NexaTrade v1.2 — frontend only"
 git branch -M main
 git remote add origin https://github.com/<your-username>/<repo-name>.git
 git push -u origin main
@@ -58,15 +54,15 @@ no files live in any chat/memory; the code is only here, in `nexatrade-website/`
 
 1. Push to GitHub as above.
 2. Import the repo in Vercel, Root Directory: `frontend`, Framework: Vite.
-3. Build command: `npm run build` · Output Directory: `dist`. No env vars are needed for the frontend (WhatsApp number is the public contact default in `frontend/src/config/contact.js`); set `TELEGRAM_USERNAME` in Vercel only if a Telegram integration is added later.
-4. `frontend/vercel.json` rewrites all routes to `index.html` so `/contact` loads directly. The Express backend in `backend/` is only for local serving (`npm start`); it is not deployed to Vercel.
+3. Build command: `npm run build` · Output Directory: `dist`. No env vars are needed — the WhatsApp number and Telegram link are direct links in `frontend/src/config/contact.js`.
+4. `frontend/vercel.json` rewrites all routes to `index.html` so `/contact` loads directly. There is no backend anywhere in this project.
 
 ## Deliberately hidden / placeholder — read before launch
 
 - **Telegram is hidden on purpose.** A phone number does not make a `t.me` link. All Telegram
-  buttons are hidden until `TELEGRAM_USERNAME` (or `TELEGRAM_INVITE_URL`) is set on the server.
-  The site shows a "Telegram — coming soon" note instead of a dead link. Set the username, redeploy,
-  and the buttons appear automatically — no code change needed.
+  buttons are hidden until a real `t.me` link is set in `frontend/src/config/contact.js`
+  (`telegramUrl`). The site shows a "Telegram — coming soon" note instead of a dead link.
+  Set the link there, redeploy, and the buttons appear automatically.
 - **Market strip shows no numbers.** `frontend/src/content/market.json` ships with `null` values.
   The strip shows "Market updates — snapshot coming soon" until a verified snapshot (value + `asOf`
   date/time + source) is entered. No NIFTY / SENSEX numbers are invented, and the badge never says

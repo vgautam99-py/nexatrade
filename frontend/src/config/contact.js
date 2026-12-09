@@ -1,8 +1,8 @@
-// Public contact config — fallback values used when /api/v1/config is
-// briefly unavailable. The API value wins when it is available.
-// TODO: set TELEGRAM_USERNAME on the server to enable Telegram buttons.
+// Public contact config — the ONLY source of contact details now.
+// Frontend-only site: there is no backend.
+// To enable Telegram, set telegramUrl below to a real t.me link and redeploy.
 // A phone number does NOT make a t.me link, so telegramUrl stays null
-// until a real Telegram username / invite URL is configured.
+// until a real Telegram username / invite URL is supplied.
 export const FALLBACK_CONTACT = {
   whatsappNumber: '917424883950',
   whatsappLabel: 'Chat on WhatsApp',
@@ -23,7 +23,7 @@ export function buildWhatsAppUrl(source, service) {
   return `https://wa.me/${FALLBACK_CONTACT.whatsappNumber}?text=${encodeURIComponent(text)}`
 }
 
-// Build a WhatsApp URL from a server-supplied number (same rule, one place).
+// Build a WhatsApp URL from the configured number (same rule, one place).
 export function buildWhatsAppUrlFor(number, source, service) {
   const text = service
     ? `Hi NexaTrade, I want to know more about ${service}.`
