@@ -125,7 +125,7 @@ export default function Header({ onContact }) {
   }
 
   return (
-    <header className={`site-header${isTop ? ' is-top' : ' is-scrolled'}`}>
+    <header className={`site-header${isTop ? ' is-top' : ' is-scrolled'}${open ? ' drawer-open' : ''}`}>
       {open ? <div className="drawer-backdrop" aria-hidden="true" onClick={closeDrawer} /> : null}
       <div className="container header-inner">
         <Link to="/" className="brand" onClick={closeDrawer} aria-label="NexaTrade — home">
