@@ -1,19 +1,23 @@
+import { useState } from 'react'
 import { TelegramButton, WhatsAppButton } from '../components/CtaButton'
+import ContactForm from '../components/ContactForm'
 import { IconArrow, IconTelegram, IconWhatsApp } from '../components/Icons'
 import expert from '../content/expert.json'
 
-// Direct contact page — no form, no database (PRD v1.2 §5.2).
+// Direct contact page — WhatsApp / Telegram are direct links, and the
+// "Prefer email?" form below sends a message via FormSubmit (no backend).
 // Telegram is active: the card links straight to the t.me URL in
 // config/contact.js, same as WhatsApp.
-// No email is shown anywhere on the site (owner's request).
+// No email address is shown anywhere on the site (owner's request).
 export default function Contact() {
+  const [formOpen, setFormOpen] = useState(false)
   return (
     <main className="section contact-page">
       <div className="container">
         <h1>Talk to the Expert</h1>
         <p className="section-sub">
-          Tap below — you will be taken to WhatsApp or Telegram. No login, no form. Your conversation continues
-          there, directly with {expert.name}.
+          Tap below — you will be taken to WhatsApp or Telegram. No login needed. Your conversation continues
+          there, directly with {expert.name}. Prefer email? Use the form below.
         </p>
         <div className="contact-grid">
           <article className="contact-card contact-whatsapp">
@@ -40,7 +44,14 @@ export default function Contact() {
             <p className="contact-note">Opens the Telegram app, or Telegram Web in your browser.</p>
           </article>
         </div>
+        <div className="email-form-row">
+          <p>Prefer email?</p>
+          <button type="button" className="btn btn-say" onClick={() => setFormOpen(true)}>
+            Send us a message
+          </button>
+        </div>
       </div>
+      <ContactForm open={formOpen} onClose={() => setFormOpen(false)} />
     </main>
   )
 }

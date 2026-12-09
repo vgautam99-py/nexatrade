@@ -7,7 +7,28 @@ export const STORAGE_KEY = 'nexatrade-testimonials'
 // "Say Something" modal — lets a visitor post their own testimonial.
 // There is no backend/database in this project, so submissions are saved
 // in the visitor's own browser (localStorage) and appear on that device
-// only. The form says so honestly, right under the submit button.
+// only — AND emailed to the expert via FormSubmit (no backend needed).
+// The email send never blocks the on-site post: if it fails, the
+// testimonial still appears locally and the toast still shows.
+export const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/vikas1726gh@gmail.com'
+
+export function emailTestimonial(testimonial) {
+  // Fire-and-forget: the on-site post does not wait for this.
+  return fetch(FORMSUBMIT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      name: testimonial.name,
+      profession: testimonial.profession || '—',
+      place: testimonial.place || '—',
+      stars: `${testimonial.rating} / 5`,
+      message: testimonial.text,
+      _subject: 'New NexaTrade testimonial',
+      _template: 'table',
+      _captcha: 'false',
+    }),
+  }).catch(() => null)
+}
 export function loadSubmitted() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
@@ -76,6 +97,7 @@ export default function TestimonialForm({ open, onClose, onPosted }) {
       // Storage full/blocked — still show it for this visit.
     }
     onPosted(testimonial)
+    emailTestimonial(testimonial)
     showToast('Message posted')
     reset()
     onClose()
@@ -165,8 +187,7 @@ export default function TestimonialForm({ open, onClose, onPosted }) {
             Post testimonial
           </button>
           <p className="form-note">
-            Saved in this browser only — your testimonial appears on this device. It is not shared with other
-            visitors.
+            Posted on this device and emailed to the expert. It is not shared with other visitors&apos; browsers.
           </p>
         </form>
       </div>

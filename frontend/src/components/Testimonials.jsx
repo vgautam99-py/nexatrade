@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import samples from '../content/testimonials.json'
 import TestimonialForm, { loadSubmitted } from './TestimonialForm'
 
@@ -38,10 +38,13 @@ function Stars({ rating }) {
   )
 }
 
-function TestimonialCard({ t, ariaHidden }) {
+function TestimonialCard({ t, ariaHidden, highlight }) {
   const sub = [t.profession, t.place].filter((v) => v && v !== '—').join(' · ')
   return (
-    <blockquote className="testimonial-card testimonial-marquee-card" aria-hidden={ariaHidden}>
+    <blockquote
+      className={`testimonial-card testimonial-marquee-card${highlight ? ' t-new' : ''}`}
+      aria-hidden={ariaHidden}
+    >
       {t.sample && <span className="sample-badge">SAMPLE</span>}
       <div className="t-head">
         <span className="t-avatar" style={{ background: avatarColor(t.name) }} aria-hidden="true">
@@ -63,24 +66,42 @@ function TestimonialCard({ t, ariaHidden }) {
 export default function Testimonials() {
   const [submitted, setSubmitted] = useState(loadSubmitted)
   const [formOpen, setFormOpen] = useState(false)
+  const [highlightId, setHighlightId] = useState(null)
+  const sectionRef = useRef(null)
+  const highlightTimer = useRef(null)
 
   // Visitor submissions first, then the SAMPLE slots.
   const all = [...submitted, ...samples]
   const loop = [...all, ...all]
 
+  // Clear the new-card glow after ~4 seconds.
+  useEffect(() => {
+    if (!highlightId) return
+    highlightTimer.current = setTimeout(() => setHighlightId(null), 4000)
+    return () => clearTimeout(highlightTimer.current)
+  }, [highlightId])
+
   const handlePosted = (testimonial) => {
     setSubmitted((prev) => [...prev, testimonial])
+    setHighlightId(testimonial.id)
+    // Bring the testimonials into view so the user SEES their card post.
+    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
-    <div id="testimonials">
+    <div id="testimonials" ref={sectionRef}>
       <p className="eyebrow">Trusted by Traders —</p>
       <h2>What Our Community Says</h2>
       <p className="section-sub">Real experiences from our growing trading community.</p>
       <div className="testimonial-marquee" role="region" aria-label="Testimonials — scrolling">
         <div className="testimonial-track">
           {loop.map((t, i) => (
-            <TestimonialCard key={`${t.id}-${i}`} t={t} ariaHidden={i >= all.length} />
+            <TestimonialCard
+              key={`${t.id}-${i}`}
+              t={t}
+              ariaHidden={i >= all.length}
+              highlight={t.id === highlightId}
+            />
           ))}
         </div>
       </div>
@@ -92,7 +113,7 @@ export default function Testimonials() {
       <p className="disclaimer">
         Testimonials reflect individual experiences. They are not a promise of future results. Sample cards are
         shown until real testimonials (real names, real words, with permission) are supplied. Testimonials you
-        post here are saved in your browser only and appear on this device.
+        post here are saved in your browser and emailed to the expert, and appear on this device.
       </p>
       <TestimonialForm open={formOpen} onClose={() => setFormOpen(false)} onPosted={handlePosted} />
     </div>

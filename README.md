@@ -97,3 +97,19 @@ The GitHub repo is text-only so it can be pushed with the GitHub connector (whic
 - Expert: `frontend/src/content/expert.json`
 
 After editing content, rebuild (`npm run build`) and redeploy.
+
+## Forms (FormSubmit — no backend)
+
+- **Testimonial form ("Say Something"):** saves the testimonial in the visitor's browser (localStorage, so it
+  appears in the marquee on that device) AND emails it to the expert via FormSubmit
+  (`https://formsubmit.co/ajax/<expert-email>`, JSON, `_captcha: "false"`). The email send never blocks the
+  on-site post — if it fails, the testimonial still appears locally and the toast still shows.
+- **Contact form ("Prefer email? Send us a message" on /contact):** Name, Contact Number, Email, Profession,
+  Message. Sends to the same FormSubmit endpoint with `_replyto` set to the visitor's email. While sending the
+  button shows "Sending…"; on failure an error toast shows and the form stays open with the data intact.
+- **Toast:** big slide-up toast with a ✓ checkmark, visible for 5 seconds. After a testimonial is posted the
+  testimonials section scrolls into view and the new card glows emerald for ~4 seconds.
+- **FormSubmit activation (important):** the FIRST submission to a new FormSubmit address triggers an
+  activation email to the expert — he must click the activation link in that email before any form mail is
+  delivered. After activation, submissions arrive as normal emails. The expert's email address is in code only
+  and is never displayed anywhere on the site.

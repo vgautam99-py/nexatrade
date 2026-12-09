@@ -13,7 +13,8 @@ export function ToastProvider({ children }) {
   const showToast = useCallback((message) => {
     setToast(message)
     if (timer.current) clearTimeout(timer.current)
-    timer.current = setTimeout(() => setToast(null), 3000)
+    // 5 seconds — long enough to actually read, and tap to dismiss sooner.
+    timer.current = setTimeout(() => setToast(null), 5000)
   }, [])
 
   return (
@@ -27,6 +28,9 @@ export function ToastProvider({ children }) {
           onClick={() => setToast(null)}
           aria-label="Dismiss notification"
         >
+          <span className="toast-check" aria-hidden="true">
+            ✓
+          </span>
           {toast}
         </button>
       )}

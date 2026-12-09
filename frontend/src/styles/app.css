@@ -243,15 +243,53 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 .floating-wa svg { width: 30px; height: 30px; }
+/* Big, unmissable toast: checkmark, slide-up entrance, 5s on screen. */
 .toast {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 24px; z-index: 70;
-  background: var(--nt-navy); color: var(--nt-white); border: 0; border-radius: 999px;
-  padding: 12px 22px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
-  box-shadow: 0 12px 32px rgba(13, 34, 59, 0.35);
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; z-index: 9999;
+  background: var(--nt-navy); color: var(--nt-white); border: 2px solid var(--nt-emerald);
+  border-radius: 14px; padding: 16px 26px; font: inherit; font-weight: 700; font-size: 16px;
+  cursor: pointer; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px);
+  box-shadow: 0 16px 40px rgba(13, 34, 59, 0.45);
+  animation: toastIn 0.35s ease-out;
+}
+.toast-check {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--nt-emerald);
+  color: var(--nt-white); display: grid; place-items: center; font-size: 16px; font-weight: 800;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(16px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
 @media (min-width: 768px) {
   .toast { left: auto; right: 24px; transform: none; bottom: 92px; }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: none; }
+}
+
+/* Newly posted testimonial — soft emerald glow pulse for ~4s */
+.testimonial-marquee-card.t-new {
+  border-color: var(--nt-emerald);
+  animation: newCardGlow 1s ease-in-out 4;
+}
+@keyframes newCardGlow {
+  0%, 100% { box-shadow: 0 8px 24px rgba(13, 34, 59, 0.08); }
+  50% { box-shadow: 0 0 0 4px rgba(8, 166, 90, 0.35), 0 12px 32px rgba(8, 166, 90, 0.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee-card.t-new { animation: none; box-shadow: 0 0 0 3px rgba(8, 166, 90, 0.4); }
+}
+
+/* Contact page — "Prefer email?" row */
+.email-form-row {
+  display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+  margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--nt-border);
+}
+.email-form-row p { margin: 0; font-size: 17px; font-weight: 700; color: var(--nt-navy); }
 
 /* Responsive */
 @media (max-width: 900px) {
