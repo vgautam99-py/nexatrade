@@ -1,0 +1,7 @@
+[
+  { "id": "intraday", "title": "Intraday Trading", "line": "Real-time market insights & strategies.", "detail": "Intraday concepts, market insights and risk awareness — shared as timely updates on WhatsApp / Telegram, not as a live price feed on this site." },
+  { "id": "swing", "title": "Swing Trading", "line": "Capture medium-term opportunities.", "detail": "Medium-term trading concepts and opportunity framing, explained in plain words." },
+  { "id": "technical", "title": "Technical Analysis", "line": "Learn charts, indicators & patterns.", "detail": "Charts, indicators and patterns — education, not calls. Learn how to read a chart before you act on one." },
+  { "id": "education", "title": "Trading Education", "line": "Build skills with expert guidance.", "detail": "Market fundamentals, trading concepts and risk awareness — for complete beginners as well as active learners." },
+  { "id": "community", "title": "Trading Community", "line": "Join our growing community.", "detail": "Community access, announcements, learning and discussion with like-minded traders." }
+]

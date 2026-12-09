@@ -1,0 +1,27 @@
+:root {
+  /* NexaTrade brand colours */
+  --nt-navy: #0D223B;
+  --nt-emerald: #08A65A;
+  --nt-mint: #12C987;
+  --nt-telegram-blue: #2563EB;
+  --nt-slate: #64748B;
+  --nt-light-gray: #F5F7FA;
+  --nt-border: #E2E8F0;
+  --nt-white: #FFFFFF;
+
+  /* Gradients */
+  --nt-gradient-primary: linear-gradient(135deg, #08A65A 0%, #12C987 100%);
+  --nt-gradient-soft: linear-gradient(135deg, #E8F8EF 0%, #FFFFFF 100%);
+
+  /* Typography */
+  --nt-font-heading: "Manrope", sans-serif;
+  --nt-font-body: "Inter", sans-serif;
+
+  /* UI */
+  --nt-radius-button: 12px;
+  --nt-radius-card: 16px;
+  --nt-radius-input: 10px;
+  --nt-container-max: 1200px;
+  --nt-section-space-desktop: 96px;
+  --nt-card-gap: 24px;
+}

@@ -1,0 +1,12 @@
+{
+  "asOf": null,
+  "source": null,
+  "label": "Market snapshot",
+  "indices": [
+    { "id": "nifty50", "name": "NIFTY 50", "value": null, "changePct": null },
+    { "id": "sensex", "name": "SENSEX", "value": null, "changePct": null },
+    { "id": "banknifty", "name": "BANK NIFTY", "value": null, "changePct": null }
+  ],
+  "gainers": [],
+  "losers": []
+}
