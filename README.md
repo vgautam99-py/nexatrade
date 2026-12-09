@@ -54,13 +54,12 @@ git push -u origin main
 no files live in any chat/memory; the code is only here, in `nexatrade-website/`.)
 `.gitignore` already excludes `node_modules/`, `frontend/dist/` and `.env` — never commit those.
 
-## Deploy (single service, e.g. Render)
+## Deploy (Vercel — frontend only)
 
 1. Push to GitHub as above.
-2. Create a Render **Web Service** (Node) from the repo.
-3. Build command: `npm run build` · Start command: `npm start`.
-4. Set env vars in Render (see `backend/.env.example` — names only, no real values in git):
-   `WHATSAPP_NUMBER=917424883950`, and `TELEGRAM_USERNAME` once known. No database service.
+2. Import the repo in Vercel, Root Directory: `frontend`, Framework: Vite.
+3. Build command: `npm run build` · Output Directory: `dist`. No env vars are needed for the frontend (WhatsApp number is the public contact default in `frontend/src/config/contact.js`); set `TELEGRAM_USERNAME` in Vercel only if a Telegram integration is added later.
+4. `frontend/vercel.json` rewrites all routes to `index.html` so `/contact` loads directly. The Express backend in `backend/` is only for local serving (`npm start`); it is not deployed to Vercel.
 
 ## Deliberately hidden / placeholder — read before launch
 
