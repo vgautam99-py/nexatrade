@@ -3,12 +3,15 @@ import { IconClose } from './Icons'
 import { useToast } from './Toast'
 import { FORMSUBMIT_URL } from './TestimonialForm'
 import { useFormValidation, validateContactValues } from '../utils/formValidation'
+import { markContactSubmitted } from '../utils/contactSubmitted'
 
 // Auto-popup contact form — same fields, same FormSubmit send and same
 // validation as the ContactForm modal. It is shown once per browser
-// session by App.jsx (7s after the home page loads); closing it never
-// shows it again this session. The expert's email address is in code
-// only and is never displayed anywhere on the site.
+// session by App.jsx (10s after the home page loads); closing it never
+// shows it again this session. Once the visitor successfully submits
+// this form (or the contact form), a persistent localStorage flag stops
+// the popup from ever appearing again. The expert's email address is in
+// code only and is never displayed anywhere on the site.
 export default function PopupForm({ open, onClose }) {
   const showToast = useToast()
   const [name, setName] = useState('')
@@ -81,6 +84,8 @@ export default function PopupForm({ open, onClose }) {
         }),
       })
       if (!res.ok) throw new Error(`FormSubmit ${res.status}`)
+      // Sent — the auto-popup must never appear again, in any session.
+      markContactSubmitted()
       showToast('Message sent')
       reset()
       onClose()

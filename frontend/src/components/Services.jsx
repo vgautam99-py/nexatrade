@@ -1,5 +1,5 @@
 import services from '../content/services.json'
-import { IconArrow, IconBook, IconCandles, IconCap, IconDoc, IconPeople, IconTelegram, IconTrend } from './Icons'
+import { IconArrow, IconBook, IconCandles, IconCap, IconDoc, IconPeople, IconTelegram, IconTrend, IconWhatsApp } from './Icons'
 import { buildWhatsAppUrl } from '../config/contact'
 import { useContact } from '../config/ContactContext'
 import { useToast } from './Toast'
@@ -95,17 +95,17 @@ export default function Services({ onContact }) {
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="service-action service-action-wa"
+                        className="btn btn-whatsapp service-cta"
                         onClick={() => showToast('Opening WhatsApp…')}
                       >
-                        Chat on WhatsApp <IconArrow />
+                        <IconWhatsApp /> Chat on WhatsApp <IconArrow />
                       </a>
                       {telegramUrl ? (
                         <a
                           href={telegramUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="service-action service-action-tg"
+                          className="btn btn-telegram service-cta"
                           onClick={() => showToast('Opening Telegram…')}
                         >
                           <IconTelegram /> Chat on Telegram <IconArrow />

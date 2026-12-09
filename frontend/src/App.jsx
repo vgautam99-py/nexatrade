@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
 import ContactForm from './components/ContactForm'
 import PopupForm from './components/PopupForm'
+import { hasContactSubmitted } from './utils/contactSubmitted'
 import Home from './pages/Home'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
@@ -28,12 +29,15 @@ export default function App() {
   const [popupOpen, setPopupOpen] = useState(false)
   const { pathname } = useLocation()
 
-  // Auto-popup: 7s after the home page loads, show the contact popup
+  // Auto-popup: 10s after the home page loads, show the contact popup
   // once per browser session — never on /privacy, /terms or 404, and
   // never while another modal is already open (then it is skipped for
-  // this session). Closing it never shows it again this session.
+  // this session). Closing it never shows it again this session. And
+  // once the visitor has successfully submitted the contact form or
+  // the popup form, the popup never appears again, in any session.
   useEffect(() => {
     if (pathname !== '/') return undefined
+    if (hasContactSubmitted()) return undefined
     let shown = false
     try {
       shown = sessionStorage.getItem('nexatrade-popup-shown') === '1'
@@ -42,6 +46,8 @@ export default function App() {
     }
     if (shown) return undefined
     const timer = setTimeout(() => {
+      // Submitted in the meantime (e.g. via the contact form) — never show.
+      if (hasContactSubmitted()) return
       // A modal (contact / testimonial) is already open — skip this session.
       if (document.querySelector('.modal-backdrop')) {
         try {
@@ -57,7 +63,7 @@ export default function App() {
         // Storage blocked — still show it this once.
       }
       setPopupOpen(true)
-    }, 7000)
+    }, 10000)
     return () => clearTimeout(timer)
   }, [pathname])
 

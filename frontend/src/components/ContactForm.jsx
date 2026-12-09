@@ -3,6 +3,7 @@ import { IconClose } from './Icons'
 import { useToast } from './Toast'
 import { FORMSUBMIT_URL } from './TestimonialForm'
 import { useFormValidation, validateContactValues } from '../utils/formValidation'
+import { markContactSubmitted } from '../utils/contactSubmitted'
 
 // "Prefer email?" modal — sends a contact message to the expert via
 // FormSubmit (no backend needed). The expert's email address is in code
@@ -82,6 +83,8 @@ export default function ContactForm({ open, onClose }) {
         }),
       })
       if (!res.ok) throw new Error(`FormSubmit ${res.status}`)
+      // Sent — the auto-popup must never appear again, in any session.
+      markContactSubmitted()
       showToast('Message sent')
       reset()
       onClose()
