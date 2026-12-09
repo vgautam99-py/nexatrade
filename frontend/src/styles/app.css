@@ -163,6 +163,23 @@ img { max-width: 100%; display: block; }
 }
 .copy-btn svg { width: 16px; height: 16px; }
 
+/* Contact section — inline form right after "Meet the Expert". */
+.contact-section { background: var(--nt-white); }
+.contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
+.contact-intro h2 { margin-bottom: 12px; }
+.contact-intro .section-sub { max-width: 440px; }
+.contact-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.contact-card {
+  background: var(--nt-white); border: 1px solid var(--nt-border);
+  border-radius: var(--nt-radius-card); padding: 32px;
+  box-shadow: 0 12px 32px rgba(13, 34, 59, 0.08);
+}
+.contact-card h3 { font-size: 22px; margin-bottom: 16px; }
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+  .contact-card { padding: 24px 20px; }
+}
+
 /* How It Works */
 .steps { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .step { position: relative; text-align: center; padding: 0 8px; }

@@ -2,6 +2,7 @@ import Hero from '../components/Hero'
 import Services from '../components/Services'
 import WhyChooseUs from '../components/WhyChooseUs'
 import ExpertCard from '../components/ExpertCard'
+import ContactSection from '../components/ContactSection'
 import HowItWorks from '../components/HowItWorks'
 import StayConnected from '../components/StayConnected'
 import Testimonials from '../components/Testimonials'
@@ -19,6 +20,9 @@ export default function Home({ onContact }) {
       <WhyChooseUs />
       <Reveal className="expert-reveal">
         <ExpertCard />
+      </Reveal>
+      <Reveal>
+        <ContactSection />
       </Reveal>
       <HowItWorks />
       <StayConnected />
