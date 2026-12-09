@@ -8,12 +8,12 @@ import { useContact } from '../config/ContactContext'
 const NAV = [
   { label: 'Home', to: '/', anchor: null },
   { label: 'Services', to: '/', anchor: 'services', dropdown: true },
-  { label: 'Education', to: '/', anchor: 'services' },
   { label: 'About', to: '/', anchor: 'expert' },
   { label: 'FAQ', to: '/', anchor: 'faq' },
 ]
 
-export default function Header() {
+// No /contact page: the Contact nav item opens the contact-form modal.
+export default function Header({ onContact }) {
   const [open, setOpen] = useState(false)
   const [dropOpen, setDropOpen] = useState(false)
   const { telegramUrl } = useContact()
@@ -77,9 +77,16 @@ export default function Header() {
               </Link>
             ),
           )}
-          <Link to="/contact" className="nav-link" onClick={() => setOpen(false)}>
+          <button
+            type="button"
+            className="nav-link"
+            onClick={() => {
+              setOpen(false)
+              onContact()
+            }}
+          >
             Contact
-          </Link>
+          </button>
           <div className="nav-ctas">
             <WhatsAppButton source="header">Join WhatsApp</WhatsAppButton>
             <TelegramButton source="header">Join Telegram</TelegramButton>

@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import services from '../content/services.json'
 import { IconArrow, IconBook, IconCandles, IconCap, IconPeople, IconTrend } from './Icons'
 import { buildWhatsAppUrl } from '../config/contact'
@@ -28,7 +27,8 @@ const IMAGES = {
     'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=800',
 }
 
-export default function Services() {
+// The bottom CTA opens the contact-form modal (no /contact page).
+export default function Services({ onContact }) {
   const showToast = useToast()
   return (
     <section className="section services-section" id="services">
@@ -78,9 +78,9 @@ export default function Services() {
           })}
         </div>
         <Reveal className="services-more">
-          <Link to="/contact" className="btn btn-outline-green">
-            Explore All Services <IconArrow />
-          </Link>
+          <button type="button" className="btn btn-outline-green" onClick={onContact}>
+            Ask About Our Services <IconArrow />
+          </button>
         </Reveal>
       </div>
     </section>

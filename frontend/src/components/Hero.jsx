@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { WhatsAppButton } from './CtaButton'
 import { TelegramButton } from './CtaButton'
 import { useContact } from '../config/ContactContext'
@@ -13,7 +12,8 @@ const HERO_BG =
 // The stats row uses only verifiable facts: 5 services, 4 steps, direct
 // chat — no invented community size, no returns, no market numbers.
 // No "Market Updates" badge and no market strip anywhere on the page.
-export default function Hero() {
+// "Talk to Expert" opens the contact-form modal (no /contact page).
+export default function Hero({ onContact }) {
   const { telegramUrl } = useContact()
   return (
     <section
@@ -44,9 +44,9 @@ export default function Hero() {
                 Join Telegram <IconArrow />
               </TelegramButton>
             ) : null}
-            <Link to="/contact" className="btn btn-hero-ghost">
+            <button type="button" className="btn btn-hero-ghost" onClick={onContact}>
               Talk to Expert <IconArrow />
-            </Link>
+            </button>
           </div>
           <dl className="hero-stats hero-anim" style={{ animationDelay: '0.4s' }}>
             <div className="hero-stat">

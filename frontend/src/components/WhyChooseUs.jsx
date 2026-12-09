@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { IconBell, IconBook, IconChart, IconPeople, IconShield, IconArrow } from './Icons'
 import Reveal from './Reveal'
 
@@ -21,9 +20,9 @@ export default function WhyChooseUs() {
           <p className="why-sub">
             We provide reliable market insights, education and a supportive community to help you trade smarter.
           </p>
-          <Link to="/contact" className="btn btn-whatsapp">
+          <a href="#services" className="btn btn-whatsapp">
             Learn More <IconArrow />
-          </Link>
+          </a>
           <p className="why-note">
             “Real-Time Updates” means timely updates shared on WhatsApp / Telegram — this site does not run a
             live price feed.

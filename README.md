@@ -30,7 +30,7 @@ npm run dev     # Vite dev server on http://localhost:5173
 npm run preview # serves the built site locally
 ```
 
-Then open http://localhost:5173 (home) and http://localhost:5173/contact.
+Then open http://localhost:5173 (home). There is no separate contact page — every Contact button opens the email contact form modal.
 There is no backend server — the site is a static frontend only.
 
 ## Upload / push to GitHub
@@ -55,7 +55,7 @@ no files live in any chat/memory; the code is only here, in `nexatrade-website/`
 1. Push to GitHub as above.
 2. Import the repo in Vercel, Root Directory: `frontend`, Framework: Vite.
 3. Build command: `npm run build` · Output Directory: `dist`. No env vars are needed — the WhatsApp number and Telegram link are direct links in `frontend/src/config/contact.js`.
-4. `frontend/vercel.json` rewrites all routes to `index.html` so `/contact` loads directly. There is no backend anywhere in this project.
+4. `frontend/vercel.json` rewrites all routes to `index.html` so `/privacy`, `/terms` and unknown URLs (404 page) load directly. There is no backend anywhere in this project.
 
 ## Deliberately hidden / placeholder — read before launch
 
@@ -104,7 +104,7 @@ After editing content, rebuild (`npm run build`) and redeploy.
   appears in the marquee on that device) AND emails it to the expert via FormSubmit
   (`https://formsubmit.co/ajax/<expert-email>`, JSON, `_captcha: "false"`). The email send never blocks the
   on-site post — if it fails, the testimonial still appears locally and the toast still shows.
-- **Contact form ("Prefer email? Send us a message" on /contact):** Name, Contact Number, Email, Profession,
+- **Contact form ("Prefer email? Send us a message" button — opens the contact form modal from anywhere on the site):** Name, Contact Number, Email, Profession,
   Message. Sends to the same FormSubmit endpoint with `_replyto` set to the visitor's email. While sending the
   button shows "Sending…"; on failure an error toast shows and the form stays open with the data intact.
 - **Toast:** big slide-up toast with a ✓ checkmark, visible for 5 seconds. After a testimonial is posted the
