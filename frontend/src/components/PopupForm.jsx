@@ -6,12 +6,11 @@ import { useFormValidation, validateContactValues } from '../utils/formValidatio
 import { markContactSubmitted } from '../utils/contactSubmitted'
 
 // Auto-popup contact form — same fields, same FormSubmit send and same
-// validation as the ContactForm modal. It is shown once per browser
-// session by App.jsx (10s after the home page loads); closing it never
-// shows it again this session. Once the visitor successfully submits
-// this form (or the contact form), a persistent localStorage flag stops
-// the popup from ever appearing again. The expert's email address is in
-// code only and is never displayed anywhere on the site.
+// validation as the ContactForm modal. App.jsx shows it 10s after the
+// home page loads, on EVERY visit. On a successful submit the form is
+// cleared, the modal closes and a "Message sent" toast shows. The
+// expert's email address is in code only and is never displayed
+// anywhere on the site.
 export default function PopupForm({ open, onClose }) {
   const showToast = useToast()
   const [name, setName] = useState('')

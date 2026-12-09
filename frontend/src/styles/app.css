@@ -553,7 +553,8 @@ img { max-width: 100%; display: block; }
   animation: testimonialScroll 36s linear infinite;
 }
 @keyframes testimonialScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.testimonial-marquee-card { width: 360px; flex: none; margin: 0; box-shadow: 0 8px 24px rgba(13, 34, 59, 0.08); }
+/* Card is a flex column so the stars footer can pin to the bottom. */
+.testimonial-marquee-card { display: flex; flex-direction: column; width: 360px; flex: none; margin: 0; box-shadow: 0 8px 24px rgba(13, 34, 59, 0.08); }
 .testimonial-marquee-card:hover { border-color: var(--nt-emerald); }
 
 /* FAQ section after the split */
@@ -589,7 +590,10 @@ img { max-width: 100%; display: block; }
 .t-who strong { font-size: 17px; color: var(--nt-navy); }
 .t-sub { font-size: 13px; color: var(--nt-slate); }
 .t-quote { border-top: 1px solid var(--nt-border); margin-top: 16px; padding-top: 16px; }
-.t-foot { display: flex; align-items: center; margin-top: 16px; }
+/* Stars pinned to the card bottom: margin-top:auto pushes the footer down
+   no matter how short or long the quote above it is, so every card's stars
+   sit at the same fixed position. (padding-top keeps the 16px gap.) */
+.t-foot { display: flex; align-items: center; margin-top: auto; padding-top: 16px; }
 .t-stars { font-size: 18px; letter-spacing: 2px; line-height: 1; }
 .t-stars .star-filled { color: #f59e0b; }
 .t-stars .star-empty { color: #e2e8f0; }
