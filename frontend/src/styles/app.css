@@ -262,35 +262,65 @@ img { max-width: 100%; display: block; }
 .risk p { margin-bottom: 8px; }
 .risk strong { color: #cbd5e1; }
 
-/* Floating WhatsApp + toast */
-.floating-stack {
-  position: fixed; right: 20px; bottom: 20px; z-index: 60;
-  display: flex; flex-direction: column; gap: 12px;
+/* Floating speed-dial + toast: one draggable "+" button; the three contact
+   actions fan out upward when it opens. */
+.floating-fab {
+  position: fixed; z-index: 60; width: 56px; height: 56px;
+  touch-action: none;
 }
 .floating-btn {
   width: 56px; height: 56px; border-radius: 50%; color: var(--nt-white);
   display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  /* Entrance animation: icons pop in from the right, one after another,
-     as soon as the page loads. `backwards` fill applies the hidden start
-     state during the delay, then lets hover transforms work normally. */
-  animation: float-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
 }
-.floating-stack .floating-btn:nth-child(1) { animation-delay: 0.25s; }
-.floating-stack .floating-btn:nth-child(2) { animation-delay: 0.45s; }
-.floating-stack .floating-btn:nth-child(3) { animation-delay: 0.65s; }
+.floating-btn svg { width: 28px; height: 28px; }
+.floating-wa { background: #25d366; }
+.floating-tg { background: var(--nt-telegram-blue); }
+.floating-mail { background: var(--nt-navy); }
+/* Actions stack above the main button, hidden until the menu opens. */
+.fab-actions {
+  position: absolute; left: 0; bottom: calc(100% + 12px);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.fab-actions .floating-btn {
+  opacity: 0; transform: translateY(14px) scale(0.6); pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: 0s;
+}
+.fab-actions.open .floating-btn {
+  opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+}
+/* Fan out bottom-up: Email (nearest) first, WhatsApp (top) last. */
+.fab-actions.open .floating-btn:nth-child(1) { transition-delay: 0.12s; }
+.fab-actions.open .floating-btn:nth-child(2) { transition-delay: 0.06s; }
+.fab-actions.open .floating-btn:nth-child(3) { transition-delay: 0s; }
+.fab-actions.open .floating-btn:hover, .fab-actions.open .floating-btn:focus-visible {
+  transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+/* Main "+" button: navy, draggable, pops in from the right on load. */
+.fab-main {
+  background: var(--nt-navy); cursor: grab; touch-action: none;
+  user-select: none; -webkit-user-select: none;
+  /* Entrance animation: pop in from the right as soon as the page loads.
+     `backwards` fill applies the hidden start state during the delay. */
+  animation: float-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s backwards;
+}
+.fab-main:active { cursor: grabbing; }
+.fab-main:hover, .fab-main:focus-visible { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32); }
+.fab-plus {
+  font-size: 32px; font-weight: 300; line-height: 1;
+  transition: transform 0.25s ease;
+}
+.fab-actions.open ~ .fab-main .fab-plus { transform: rotate(45deg); }
 @keyframes float-in {
   from { opacity: 0; transform: translateX(70px) scale(0.5); }
   to { opacity: 1; transform: translateX(0) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .floating-btn { animation: none; }
+  .fab-main { animation: none; }
+  .fab-actions .floating-btn { transition: none; }
+  .fab-plus { transition: none; }
 }
-.floating-btn:hover, .floating-btn:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32); }
-.floating-btn svg { width: 28px; height: 28px; }
-.floating-wa { background: #25d366; }
-.floating-tg { background: var(--nt-telegram-blue); }
-.floating-mail { background: var(--nt-navy); }
 /* Big, unmissable toast: checkmark, slide-up entrance, 5s on screen. */
 .toast {
   position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; z-index: 9999;
