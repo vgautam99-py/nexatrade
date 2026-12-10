@@ -6,7 +6,7 @@ import { useFormValidation, validateContactValues } from '../utils/formValidatio
 import { markContactSubmitted } from '../utils/contactSubmitted'
 
 // Auto-popup contact form — same fields, same FormSubmit send and same
-// validation as the ContactForm modal. App.jsx shows it 10s after the
+// validation as the contact section form. App.jsx shows it 10s after the
 // home page loads, on EVERY visit. On a successful submit the form is
 // cleared, the modal closes and a "Message sent" toast shows. The
 // expert's email address is in code only and is never displayed

@@ -7,11 +7,12 @@ import { TelegramButton, WhatsAppButton } from './CtaButton'
 
 // Inline "Get in Touch" section on the home page, right after
 // "Meet the Expert" — the contact form as a visible page section, not a
-// modal. Same fields, validation, sending and toasts as the contact modal
-// (ContactForm.jsx); the modal is untouched and still opens from buttons.
-// The expert's email address is in code only and is never displayed
-// anywhere on the site. Error ids use the "section-" prefix so they can
-// never collide with the modal's "contact-" ids when both are in the DOM.
+// modal. This is the ONLY contact form now: every "Contact" / "Talk to
+// Expert" action scrolls here (see App.jsx openContact). Same fields,
+// validation, sending and toasts as the auto-popup form. The expert's
+// email address is in code only and is never displayed anywhere on the
+// site. Error ids use the "section-" prefix so they can never collide
+// with the popup's "popup-" ids when both are in the DOM.
 export default function ContactSection() {
   const showToast = useToast()
   const [name, setName] = useState('')

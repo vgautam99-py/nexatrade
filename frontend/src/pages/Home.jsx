@@ -11,7 +11,7 @@ import Reveal from '../components/Reveal'
 
 // Section order is fixed to PRD v1.2 §5.1 (TradeVista layout, NexaTrade branding).
 // Testimonials run full-width as a marquee, so FAQ gets its own section.
-// onContact opens the contact-form modal (there is no /contact page).
+// onContact scrolls to the Get in Touch section (there is no /contact page).
 export default function Home({ onContact }) {
   return (
     <main>

@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
-import ContactForm from './components/ContactForm'
 import PopupForm from './components/PopupForm'
 import Home from './pages/Home'
 import Privacy from './pages/Privacy'
@@ -18,15 +17,28 @@ function ScrollToTop() {
   return null
 }
 
-// There is no /contact page anymore: every "Contact" / "Talk to Expert"
-// action opens the ContactForm modal, which lives here in App so it works
-// from the header, footer and any section. A direct visit to /contact
-// falls through to the 404 page.
+// There is no /contact page: every "Contact" / "Talk to Expert" action
+// scrolls to the inline "Get in Touch" section on the home page
+// (id="contact"), which holds the contact form — no modal opens. From
+// /privacy, /terms or 404 it first navigates home, then scrolls. A
+// direct visit to /contact falls through to the 404 page. The auto
+// popup form (PopupForm) is separate and is untouched by this.
 export default function App() {
-  const [contactOpen, setContactOpen] = useState(false)
-  const openContact = useCallback(() => setContactOpen(true), [])
-  const [popupOpen, setPopupOpen] = useState(false)
   const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const openContact = useCallback(() => {
+    const scrollToContact = () => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    if (pathname !== '/') {
+      navigate('/')
+      // Wait for the home page to render (and ScrollToTop to run) first.
+      setTimeout(scrollToContact, 300)
+    } else {
+      scrollToContact()
+    }
+  }, [navigate, pathname])
+  const [popupOpen, setPopupOpen] = useState(false)
 
   // Auto-popup: 10s after the home page loads, show the contact popup
   // on EVERY visit — no once-per-session flag, no never-after-submit
@@ -36,7 +48,7 @@ export default function App() {
   useEffect(() => {
     if (pathname !== '/') return undefined
     const timer = setTimeout(() => {
-      // A modal (contact / testimonial) is already open — skip this load.
+      // A modal (testimonial) is already open — skip this load.
       if (document.querySelector('.modal-backdrop')) return
       setPopupOpen(true)
     }, 10000)
@@ -55,7 +67,6 @@ export default function App() {
       </Routes>
       <Footer onContact={openContact} />
       <FloatingWhatsApp />
-      <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
       <PopupForm open={popupOpen} onClose={() => setPopupOpen(false)} />
     </div>
   )
